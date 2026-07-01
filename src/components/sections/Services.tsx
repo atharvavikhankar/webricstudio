@@ -1,157 +1,124 @@
 "use client";
 
-import { Container } from "@/components/shared/Container";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { ArrowRight } from "lucide-react";
+import React from "react";
 import { motion } from "framer-motion";
 
-const floatingAnimation = {
-  y: [-4, 4, -4],
-  transition: {
-    duration: 5,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
-  },
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } }
 };
-
-const floatingAnimationDelayed = {
-  y: [-4, 4, -4],
-  transition: {
-    duration: 5,
-    delay: 1,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
-  },
+const stagger = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
 };
 
 const services = [
   {
-    gradClass: "grad-card-yellow",
-    title: "Startup Landing Pages",
-    description: "",
-    stack: [],
-    visual: (
-      <div className="absolute inset-0 bottom-[70px] p-8 flex flex-col justify-center items-center">
-        <motion.div 
-          animate={floatingAnimation}
-          className="w-full max-w-[220px] bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 p-3 grid grid-cols-2 gap-2"
-        >
-           <div className="col-span-2 h-14 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100/50 flex flex-col justify-center px-3 gap-1.5">
-             <div className="h-2 w-1/2 rounded-full bg-amber-200" />
-             <div className="h-1.5 w-3/4 rounded-full bg-amber-100" />
-           </div>
-           <div className="h-12 rounded-xl bg-slate-50 border border-slate-100 p-2 flex flex-col gap-1.5">
-             <div className="h-1.5 w-full rounded-full bg-slate-200" />
-             <div className="h-1.5 w-full rounded-full bg-slate-200" />
-           </div>
-           <div className="h-12 rounded-xl bg-slate-50 border border-slate-100 p-2 flex flex-col gap-1.5">
-             <div className="h-1.5 w-full rounded-full bg-slate-200" />
-             <div className="h-1.5 w-2/3 rounded-full bg-slate-200" />
-           </div>
-        </motion.div>
-      </div>
+    label: "Web Development",
+    description:
+      "I build custom, responsive websites from the ground up using React, Next.js, and modern CSS. Fast, accessible, and ready for production.",
+    detail: "Core Focus",
+    detailLabel: "Service",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M12 12L6 18L12 24" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M24 12L30 18L24 24" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20 8L16 28" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
     ),
   },
   {
-    gradClass: "grad-card-mixed",
-    title: "Business Websites",
-    description: "",
-    stack: [],
-    visual: (
-      <div className="absolute inset-0 bottom-[70px] p-8 flex flex-col justify-center items-center">
-        <motion.div 
-          animate={floatingAnimationDelayed}
-          className="w-full max-w-[220px] bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 p-3 flex gap-2 h-[100px]"
-        >
-           <div className="w-10 rounded-lg bg-slate-50 border border-slate-100 flex flex-col gap-1.5 p-1.5">
-             <div className="h-2 w-full rounded-full bg-slate-200 mb-1" />
-             <div className="h-1.5 w-full rounded-full bg-slate-100" />
-             <div className="h-1.5 w-full rounded-full bg-slate-100" />
-           </div>
-           <div className="flex-1 flex flex-col gap-2">
-             <div className="h-10 rounded-xl bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100/50" />
-             <div className="flex-1 rounded-xl bg-slate-50 border border-slate-100" />
-           </div>
-        </motion.div>
-      </div>
+    label: "Frontend Architecture",
+    description:
+      "Turning complex logic into seamless user interfaces. I focus on writing clean, maintainable code that scales as your project grows.",
+    detail: "React / Next.js",
+    detailLabel: "Tech",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M18 10L6 16L18 22L30 16L18 10Z" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M6 22L18 28L30 22" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     ),
   },
   {
-    gradClass: "grad-card-purple",
-    title: "React Frontend Dev",
-    description: "",
-    stack: [],
-    visual: (
-      <div className="absolute inset-0 bottom-[70px] p-8 flex flex-col justify-center items-center">
-        <motion.div 
-          animate={floatingAnimation}
-          className="w-full max-w-[200px] bg-white/95 backdrop-blur-sm rounded-[20px] p-5 shadow-sm border border-white/80 font-mono text-[9px] text-slate-500 leading-relaxed"
-        >
-           <div className="text-[#B567C2]">{"import { Button }"}</div>
-           <div className="text-slate-400">{'"@/components/ui"'}</div>
-           <div className="mt-2 text-[#F28482]">{"export function App() {"}</div>
-           <div className="pl-3 text-slate-400">{"return <Button />"}</div>
-           <div className="text-[#F28482">{"}"}</div>
-        </motion.div>
-      </div>
+    label: "Performance & SEO",
+    description:
+      "Speed matters. I optimize existing web apps to load faster, score higher on Lighthouse, and provide a better experience for your users.",
+    detail: "Optimization",
+    detailLabel: "Service",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M20 6L10 20H18L16 30L26 16H18L20 6Z" stroke="#1e293b" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     ),
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="py-24 lg:py-32 bg-white">
-      <Container>
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="section-badge">Core Features</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight mb-4">
-              Built for precision & results
-            </h2>
-            <p className="text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">
-              Everything you need to go from rough notes to hired.
-            </p>
-          </div>
-        </FadeIn>
+    <section id="services" className="w-full bg-white py-24 px-6">
+      <motion.div 
+        className="max-w-[1100px] mx-auto"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={stagger}
+      >
+        {/* Header */}
+        <motion.div variants={fadeUp} className="text-center mb-14">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-dark-primary/40 mb-3">
+            Services
+          </p>
+          <h2 className="text-[2.5rem] md:text-[3rem] font-mondwest leading-tight text-dark-primary tracking-tight mb-4">
+            How I can help
+          </h2>
+          <p className="text-base text-dark-primary/50 max-w-[380px] mx-auto leading-relaxed">
+            Focused on delivering clean code, fast websites, and seamless user experiences.
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Cards Grid */}
+        <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((service, i) => (
-            <FadeIn key={service.title} delay={i * 0.07}>
-              <motion.div
-                whileHover={{ y: -6, scale: 1.015 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className={`grad-card ${service.gradClass} flex flex-col justify-end shadow-sm hover:shadow-lg transition-shadow duration-300`}
-                style={{ height: "380px", position: "relative" }}
-              >
-                {service.visual}
-                <div className="relative z-10 p-6 pb-8 flex flex-col items-center">
-                  <h3 className="text-[17px] font-semibold text-[#1e293b]">
-                    {service.title}
-                  </h3>
-                </div>
-              </motion.div>
-            </FadeIn>
-          ))}
-        </div>
-
-        <FadeIn delay={0.4}>
-          <div className="mt-10 text-center">
-            <motion.a
-              whileHover={{ x: 5 }}
-              href="#contact"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748b] hover:text-[#0f172a] transition-colors"
+            <motion.div
+              variants={fadeUp}
+              key={i}
+              className="bg-white rounded-[24px] border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-500"
             >
-              Not sure what you need?{" "}
-              <span
-                className="font-semibold gradient-text"
-              >
-                Let&apos;s discuss your project
-              </span>
-              <ArrowRight size={14} strokeWidth={2} className="text-[#F28482]" />
-            </motion.a>
-          </div>
-        </FadeIn>
-      </Container>
+              {/* Top: Graphic Area */}
+              <div className="bg-[#FAFAFA] border-b border-slate-100 pt-8 px-6 md:px-8 flex items-end justify-center h-[200px] overflow-hidden">
+                <div className="w-full bg-white rounded-t-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col h-full translate-y-3 overflow-hidden">
+                  <div className="flex-1 bg-white flex items-center justify-center p-4">
+                    <div className="w-20 h-20 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-700">
+                      {service.icon}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom: Content Area */}
+              <div className="p-6 md:p-8 flex flex-col flex-grow bg-white">
+                <p className="text-[10px] font-mono tracking-[0.1em] uppercase text-slate-400 mb-3">
+                  {service.detailLabel}
+                </p>
+                <h3 className="text-[1.05rem] font-semibold text-slate-900 mb-2">
+                  {service.label}
+                </h3>
+                <p className="text-[13px] md:text-sm text-slate-500 leading-relaxed mb-8 flex-grow">
+                  {service.description}
+                </p>
+                
+                {/* Detail Badge */}
+                <div className="flex flex-wrap gap-x-4 gap-y-2 mt-auto">
+                  <span className="text-[10px] font-medium text-slate-600 font-sans">
+                    {service.detail}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

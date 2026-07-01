@@ -4,29 +4,15 @@ import Lenis from "lenis";
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Temporarily disabled to prevent client-side crash
-    /*
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
+      lerp: 0.08, // Optimal for smooth but responsive scrolling without lag
       wheelMultiplier: 1,
-      touchMultiplier: 2,
+      autoRaf: true,
     });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
 
     return () => {
       lenis.destroy();
     };
-    */
   }, []);
 
   return <>{children}</>;

@@ -2,78 +2,79 @@
 
 import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
+import { Button } from "@/components/Button";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } }
+};
 
 export function Hero() {
   return (
-    <section
-      className="relative overflow-hidden bg-[#FAFAFA] pt-[170px] pb-[120px]"
-    >
+    <section className="relative overflow-hidden bg-[#FAFAFA] min-h-[100svh] flex items-center justify-center pt-24 pb-12" id="home">
       <Container>
-        <div className="relative flex flex-col items-center text-center max-w-3xl mx-auto">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+        <motion.div 
+          className="relative flex flex-col items-center text-center max-w-3xl mx-auto"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+          }}
+        >
+          {/* Top Branding */}
+          <motion.h2 
+            variants={fadeUp}
+            className="text-[2.5rem] md:text-[3.5rem] font-mondwest text-dark-primary mb-2"
           >
-            <span className="text-[10px] tracking-[0.2em] font-semibold text-[#F28482] uppercase mb-4 block">
-              WEB DEVELOPMENT
-            </span>
-          </motion.div>
+            Webric
+          </motion.h2>
+          
+          <motion.p 
+            variants={fadeUp}
+            className="text-[10px] tracking-[0.2em] font-mono text-dark-primary/60 uppercase mb-6"
+          >
+            The creative studio of Webric
+          </motion.p>
 
-          {/* H1 */}
+          {/* Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-            className="text-[44px] sm:text-[56px] lg:text-[64px] font-bold text-[#0f172a] leading-[1.05] mb-5 tracking-tight"
+            variants={fadeUp}
+            className="text-[2rem] sm:text-[2.5rem] lg:text-[2.8rem] text-[#0f172a] leading-[1.15] mb-6 tracking-tight font-medium max-w-[680px] mx-auto"
           >
-            Your digital vision, <br />
-            built with <span className="gradient-text">precision.</span>
+            Thoughtfully crafted digital experiences for modern brands.
           </motion.h1>
 
-          {/* Subtitle */}
+          {/* Subtitle / Description */}
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-            className="text-[16px] sm:text-[17px] text-[#475569] leading-relaxed mb-8 max-w-[540px] font-medium mx-auto"
+            variants={fadeUp}
+            className="text-[14px] sm:text-[15px] text-[#475569] leading-relaxed max-w-[560px] mx-auto mb-6"
           >
-            Not another standard agency. A deterministic approach that optimizes every line for performance — so your users stay, and your business grows.
+            From startup landing pages to full-stack web apps, Webric Studio builds clean, high-performing products designed to stand out and scale confidently.
+          </motion.p>
+
+          {/* Trust Line */}
+          <motion.p 
+            variants={fadeUp} 
+            className="text-[12px] font-medium text-[#0f172a] mb-8"
+          >
+            Focused on design, performance, and usability.
           </motion.p>
 
           {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
-            className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
+            variants={fadeUp}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-4"
           >
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="#contact"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0a0a0a] text-white text-[14px] font-medium shadow-xl shadow-black/10"
-            >
-              Start a Project →
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="#work"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-slate-200 bg-white text-[#0f172a] text-[14px] font-medium hover:bg-slate-50 transition-colors"
-            >
-              View My Work ↓
-            </motion.a>
+            <Button variant="primary" href="/chat">
+              Start a chat
+            </Button>
+            <Button variant="secondary" href="#work">
+              View projects
+            </Button>
           </motion.div>
 
-        </div>
-
-
+        </motion.div>
       </Container>
     </section>
   );

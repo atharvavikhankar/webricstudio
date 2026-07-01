@@ -1,105 +1,68 @@
 "use client";
 
-import { Container } from "@/components/shared/Container";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { MapPin } from "lucide-react";
+import React from "react";
 import { motion } from "framer-motion";
 
-const skills = [
-  "React", "Next.js", "TypeScript", "Tailwind CSS",
-  "Supabase", "Framer Motion", "Node.js", "PostgreSQL",
-];
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } }
+};
+const stagger = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+};
 
 export function About() {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#F4F8F9]">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <section className="w-full bg-[#FAFAFA] py-24 px-6" id="about">
+      <motion.div 
+        className="max-w-[1100px] mx-auto"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={stagger}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           
-          {/* Visual Card: Matches the theme of Services/Projects */}
-          <FadeIn direction="right">
-            <div
-              className="grad-card grad-card-mixed relative"
-              style={{ height: "420px" }}
-            >
-              <div className="absolute inset-0 p-8 flex flex-col justify-center items-center">
-                <motion.div 
-                  animate={{ y: [-4, 4, -4] }}
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="w-full max-w-[240px] bg-white/95 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 p-5 flex flex-col items-center text-center relative overflow-hidden"
-                >
-                  {/* Banner inside card */}
-                  <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-br from-[#F8ACA0]/40 to-[#E5A1F5]/40" />
-                  
-                  {/* Avatar */}
-                  <div className="relative mt-4 w-16 h-16 rounded-full bg-white p-1 shadow-sm mb-3">
-                    <div className="w-full h-full rounded-full bg-[#0f172a] flex items-center justify-center">
-                      <span className="text-white font-bold text-xl">W</span>
-                    </div>
-                  </div>
-                  
-                  <h3 className="text-lg font-bold text-[#0f172a] mb-1">Webric Studio</h3>
-                  <p className="text-xs font-medium text-[#64748b] mb-4">React & Next.js Developer</p>
-                  
-                  <div className="flex flex-wrap justify-center gap-1.5 w-full">
-                     <div className="h-5 w-16 rounded-full bg-slate-100" />
-                     <div className="h-5 w-20 rounded-full bg-slate-100" />
-                     <div className="h-5 w-14 rounded-full bg-slate-100" />
-                     <div className="h-5 w-12 rounded-full bg-slate-100" />
-                  </div>
-                  
-                  <div className="w-full h-8 mt-5 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center gap-2">
-                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                     <span className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wide">Available</span>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </FadeIn>
+          {/* Left Column: Big Statement */}
+          <motion.div variants={fadeUp} className="flex flex-col justify-center">
+            <p className="text-xs font-mono tracking-[0.18em] uppercase text-dark-primary/40 mb-5">
+              About Webric
+            </p>
+            <h2 className="text-[2.5rem] md:text-[3.5rem] font-mondwest leading-[1.05] text-dark-primary tracking-tight mb-6">
+              I build digital products without the usual agency friction.
+            </h2>
+            <p className="text-[15px] md:text-base text-dark-primary/60 leading-relaxed max-w-[420px]">
+              No account managers playing telephone. No junior developers learning on your project. When you work with Webric, you communicate directly with the person writing the code.
+            </p>
+          </motion.div>
 
-          {/* Text Content */}
-          <FadeIn direction="left" delay={0.1}>
-            <div className="flex flex-col gap-6">
-              
-              <div>
-                <span className="section-badge">About</span>
-                <h2 className="text-3xl md:text-5xl font-bold text-[#0f172a] tracking-tight mb-4 leading-tight">
-                  A Developer Who Cares About Your Business
-                </h2>
-                
-                <div className="flex flex-col gap-4 text-[15px] text-[#64748b] leading-relaxed">
-                  <p>
-                    I&apos;m a frontend developer specializing in React and Next.js, focused on building web products that help businesses grow. I work with founders, marketers, and business owners who need it built right — the first time.
-                  </p>
-                  <p>
-                    My work sits at the intersection of clean code and polished design. I don&apos;t just ship features — I think about the user, the goal, and the outcome. Whether it&apos;s a product launch or an internal tool, I treat every project as if my name is on it. Because it is.
-                  </p>
-                </div>
-              </div>
+          {/* Right Column: Values */}
+          <motion.div variants={stagger} className="flex flex-col gap-4">
+            <motion.div variants={fadeUp} className="bg-white p-7 md:p-8 rounded-[20px] border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-500">
+              <h3 className="font-semibold text-lg text-dark-primary mb-2">Direct communication</h3>
+              <p className="text-[14px] md:text-[15px] text-dark-primary/60 leading-relaxed">
+                Nothing gets lost in translation. We talk, we align, and the work gets done exactly as discussed.
+              </p>
+            </motion.div>
+            
+            <motion.div variants={fadeUp} className="bg-white p-7 md:p-8 rounded-[20px] border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-500">
+              <h3 className="font-semibold text-lg text-dark-primary mb-2">Clean architecture</h3>
+              <p className="text-[14px] md:text-[15px] text-dark-primary/60 leading-relaxed">
+                Products are built to scale. The code you receive is maintainable, well-documented, and ready for growth.
+              </p>
+            </motion.div>
 
-              <div className="flex items-center gap-1.5 text-sm text-[#94a3b8]">
-                <MapPin size={14} strokeWidth={1.5} />
-                Based in India · Available worldwide
-              </div>
+            <motion.div variants={fadeUp} className="bg-white p-7 md:p-8 rounded-[20px] border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-500">
+              <h3 className="font-semibold text-lg text-dark-primary mb-2">Focused execution</h3>
+              <p className="text-[14px] md:text-[15px] text-dark-primary/60 leading-relaxed">
+                By keeping the process lean, work moves faster while maintaining a high level of quality from start to finish.
+              </p>
+            </motion.div>
+          </motion.div>
 
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-white border border-slate-200 text-[#475569]"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
         </div>
-      </Container>
+      </motion.div>
     </section>
   );
 }

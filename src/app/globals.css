@@ -4,27 +4,49 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Mondwest';
+  /* Assuming the user will add this file, or it falls back to serif */
+  src: url('/PPMondwest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 15 23 42;
+    --foreground: 200 76% 8%; /* #051A24 roughly */
     --card: 0 0% 100%;
-    --card-foreground: 15 23 42;
+    --card-foreground: 200 76% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 15 23 42;
-    --primary: 15 23 42;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 241 245 249;
-    --secondary-foreground: 15 23 42;
-    --muted: 241 245 249;
-    --muted-foreground: 100 116 139;
+    --popover-foreground: 200 76% 8%;
+    --primary: 200 76% 8%; /* #051A24 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 200 76% 8%;
+    --muted: 201 28% 21%; /* #273C46 */
+    --muted-foreground: 201 28% 21%;
     --accent: 241 245 249;
-    --accent-foreground: 15 23 42;
+    --accent-foreground: 200 76% 8%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 226 232 240;
     --input: 226 232 240;
-    --ring: 15 23 42;
+    --ring: 200 76% 8%;
     --radius: 0.75rem;
   }
 }
@@ -43,91 +65,74 @@
 
   body {
     background-color: #ffffff;
-    color: #0f172a;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #051A24;
+    font-family: 'PP Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
+    overflow-x: hidden;
   }
 }
 
-/* ── Gradient text utility ── */
-.gradient-text {
-  background: linear-gradient(90deg, #F5C344, #F28482, #B567C2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@layer utilities {
+  .font-mondwest {
+    font-family: 'PP Mondwest', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+  
+  .text-dark-primary {
+    color: #051A24;
+  }
+
+  .text-dark-secondary {
+    color: #0D212C;
+  }
+
+  .text-light-primary {
+    color: #F6FCFF;
+  }
+
+  .bg-dark-primary {
+    background-color: #051A24;
+  }
+  
+  .shadow-btn-primary {
+    box-shadow: 0 1px 2px 0 rgba(5,26,36,0.1), 0 4px 4px 0 rgba(5,26,36,0.09), 0 9px 6px 0 rgba(5,26,36,0.05), 0 17px 7px 0 rgba(5,26,36,0.01), 0 26px 7px 0 rgba(5,26,36,0), inset 0 2px 8px 0 rgba(255,255,255,0.5);
+  }
+  
+  .shadow-btn-secondary {
+    box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 4px 30px rgba(0,0,0,0.08);
+  }
 }
 
-.gradient-text-cool {
-  background: linear-gradient(90deg, #B567C2, #F28482, #F5C344);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ── Custom Animations ── */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Section badge ── */
-.section-badge {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  background-color: #f8fafc;
-  color: #475569;
-  border: 1px solid #e2e8f0;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
 }
 
-/* ── Gradient cards ── */
-.grad-card {
-  border-radius: 24px;
-  overflow: hidden;
-  position: relative;
-  background: #ffffff;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  text-align: left;
+/* ── Slow smooth spinner (used via inline style) ── */
+@keyframes spin-slow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.grad-card-yellow {
-  background: linear-gradient(180deg, rgba(255, 218, 119, 0.5) 0%, rgba(255, 255, 255, 1) 60%);
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.grad-card-purple {
-  background: linear-gradient(180deg, rgba(229, 161, 245, 0.4) 0%, rgba(255, 255, 255, 1) 60%);
+.animate-marquee {
+  animation: marquee 50s linear infinite;
 }
 
-.grad-card-mixed {
-  background: linear-gradient(180deg, rgba(248, 172, 160, 0.4) 0%, rgba(255, 255, 255, 1) 60%);
-}
-
-.grad-card-blue {
-  background: linear-gradient(180deg, rgba(147, 197, 253, 0.4) 0%, rgba(255, 255, 255, 1) 60%);
-}
-
-.grad-card-green {
-  background: linear-gradient(180deg, rgba(110, 231, 183, 0.4) 0%, rgba(255, 255, 255, 1) 60%);
-}
-
-.grad-card-rose {
-  background: linear-gradient(180deg, rgba(242, 132, 130, 0.4) 0%, rgba(255, 255, 255, 1) 60%);
-}
-
-/* ── Pill button ── */
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: white;
-  border: 1px solid #0f172a;
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #1e293b;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+@media (max-width: 768px) {
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
 }
 
 /* ── Form Autofill Fix ── */
@@ -140,7 +145,7 @@ textarea:-webkit-autofill:hover,
 textarea:-webkit-autofill:focus,
 textarea:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 30px white inset !important;
-    -webkit-text-fill-color: #0f172a !important;
+    -webkit-text-fill-color: #051A24 !important;
     transition: background-color 5000s ease-in-out 0s;
 }
 

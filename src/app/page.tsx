@@ -1,21 +1,23 @@
+import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Work } from "@/components/sections/Work";
 import { Services } from "@/components/sections/Services";
-import { Projects } from "@/components/sections/Projects";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { ContactCTA } from "@/components/sections/ContactCTA";
+import { TestimonialCarousel } from "@/components/sections/TestimonialCarousel";
+import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <>
+    <main className="min-h-screen bg-white relative">
+      <Navbar />
       <Hero />
+      <Work />
       <Services />
-      <Projects />
       <Process />
       <About />
-      <Testimonials />
-      <ContactCTA />
-    </>
+      <TestimonialCarousel />
+      <Footer />
+    </main>
   );
 }

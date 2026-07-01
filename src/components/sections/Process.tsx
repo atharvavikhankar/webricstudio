@@ -1,96 +1,136 @@
 "use client";
 
-import { Container } from "@/components/shared/Container";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { MessageCircle, FileText, Code2, Rocket } from "lucide-react";
+import React from "react";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } }
+};
+const stagger = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+};
 
 const steps = [
   {
     number: "01",
-    icon: MessageCircle,
-    title: "Discovery",
-    description:
-      "We start with a conversation. I'll learn about your goals and what needs building. No lengthy forms — just clarity.",
-    gradClass: "grad-card-yellow",
+    statement:
+      "You share what you need. We go through it carefully and make sure we fully understand the goal before anything starts.",
   },
   {
     number: "02",
-    icon: FileText,
-    title: "Proposal & Plan",
-    description:
-      "You'll receive a scope document with timelines, deliverables, and a fixed price. No surprises, no scope creep.",
-    gradClass: "grad-card-purple",
+    statement:
+      "We define exactly what gets built, how it looks, and when it ships. Agreed upfront — no surprises later.",
   },
   {
     number: "03",
-    icon: Code2,
-    title: "Design & Build",
-    description:
-      "I build in sprints, with regular check-ins. You'll see progress as it happens, not just at the end.",
-    gradClass: "grad-card-blue",
+    statement:
+      "Design comes first. You review every screen, share feedback, and approve before a single line of code is written.",
   },
   {
     number: "04",
-    icon: Rocket,
-    title: "Launch & Handoff",
-    description:
-      "Your site goes live, fully tested and deployed. I'll walk you through everything so you're confident managing it.",
-    gradClass: "grad-card-green",
+    statement:
+      "We build the product cleanly and test it end to end. You stay updated as the project takes shape.",
+  },
+  {
+    number: "05",
+    statement:
+      "Your project goes live. Everything is handed over neatly — files, assets, and access. Yours to keep.",
   },
 ];
 
 export function Process() {
   return (
-    <section id="process" className="py-20 lg:py-28 bg-white">
-      <Container>
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="section-badge">Process</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight mb-4">
-              How We Work Together
-            </h2>
-            <p className="text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">
-              I handle the heavy lifting, but you always know what&apos;s happening. Here&apos;s how we get from idea to launch.
-            </p>
-          </div>
-        </FadeIn>
+    <section className="w-full bg-white py-24 px-6" id="process">
+      <motion.div 
+        className="max-w-[1100px] mx-auto"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={stagger}
+      >
+        {/* Header */}
+        <motion.div variants={fadeUp} className="text-center mb-20">
+          <p className="text-xs font-mono tracking-[0.18em] uppercase text-dark-primary/40 mb-3">
+            Process
+          </p>
+          <h2 className="text-[2.5rem] md:text-[3rem] font-mondwest leading-tight text-dark-primary tracking-tight mb-4">
+            How it goes
+          </h2>
+          <p className="text-base text-dark-primary/50 max-w-[360px] mx-auto leading-relaxed">
+            Five steps. Nothing hidden. You&apos;re involved the whole way.
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <FadeIn key={step.number} delay={i * 0.08}>
-                <div
-                  className={`grad-card ${step.gradClass} p-6 flex flex-col`}
-                  style={{ height: "260px" }}
-                >
-                  {/* Big number */}
-                  <span
-                    className="text-5xl font-bold leading-none mb-4"
-                    style={{
-                      fontWeight: 700,
-                      letterSpacing: "-0.04em",
-                      background: "rgba(255,255,255,0.5)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
+        {/* ── Desktop: horizontal timeline ── */}
+        <div className="hidden md:block relative">
+          {/* Connecting line */}
+          <div className="absolute top-[22px] left-[calc(100%/10)] right-[calc(100%/10)] h-px bg-slate-200 z-0" />
+
+          <motion.div variants={stagger} className="grid grid-cols-5 gap-4">
+            {steps.map((step, i) => (
+              <motion.div
+                variants={fadeUp}
+                key={i}
+                className="flex flex-col items-center text-center group"
+              >
+                {/* Dot */}
+                <div className="relative z-10 w-11 h-11 rounded-full bg-white border border-slate-300 shadow-sm flex items-center justify-center mb-7 shrink-0">
+                  <span className="text-[11px] font-mono font-semibold text-dark-primary/40 tracking-wider">
                     {step.number}
                   </span>
-
-                  {/* Icon */}
-                  <div className="w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm flex items-center justify-center mb-3 border border-white/40">
-                    <Icon size={17} strokeWidth={1.5} className="text-[#1e293b]" />
-                  </div>
-
-                  <h3 className="text-base font-semibold text-[#1e293b] mb-2">{step.title}</h3>
-                  <p className="text-xs text-[#64748b] leading-relaxed">{step.description}</p>
                 </div>
-              </FadeIn>
-            );
-          })}
+
+                {/* Statement */}
+                <p className="text-[13px] text-dark-primary/60 leading-relaxed px-1">
+                  {step.statement}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
-      </Container>
+
+        {/* ── Mobile: vertical timeline ── */}
+        <div className="md:hidden relative">
+          <div className="absolute left-[21px] top-0 bottom-0 w-px bg-slate-200" />
+          <motion.div variants={stagger} className="flex flex-col gap-0">
+            {steps.map((step, i) => (
+              <motion.div
+                variants={fadeUp}
+                key={i}
+                className="flex gap-6 pb-8"
+              >
+                <div className="relative z-10 w-11 h-11 rounded-full bg-white border border-slate-300 shadow-sm flex items-center justify-center shrink-0">
+                  <span className="text-[11px] font-mono font-semibold text-dark-primary/40 tracking-wider">
+                    {step.number}
+                  </span>
+                </div>
+                <p className="text-[14px] text-dark-primary/60 leading-relaxed pt-2.5">
+                  {step.statement}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Footer strip */}
+        <div className="mt-16 pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-dark-primary/45">
+            Average time to launch:{" "}
+            <span className="font-semibold text-dark-primary">2–3 weeks</span>
+          </p>
+          <a
+            href="/chat"
+            className="group text-sm font-semibold text-dark-primary flex items-center gap-2"
+          >
+            Start a chat
+            <span className="group-hover:translate-x-1 transition-transform inline-block">
+              →
+            </span>
+          </a>
+        </div>
+      </motion.div>
     </section>
   );
 }
