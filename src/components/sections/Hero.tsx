@@ -67,7 +67,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center mb-4"
           >
             <Button variant="primary" href="/chat">
-              Start a chat
+              Get started
             </Button>
           </motion.div>
 
