@@ -64,13 +64,10 @@ export function Hero() {
           {/* CTAs */}
           <motion.div
             variants={fadeUp}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-4"
+            className="flex flex-col sm:flex-row items-center justify-center mb-4"
           >
             <Button variant="primary" href="/chat">
               Start a chat
-            </Button>
-            <Button variant="secondary" href="#work">
-              View projects
             </Button>
           </motion.div>
 
